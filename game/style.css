@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #06283d;
+  background: radial-gradient(1200px 700px at 50% 30%, #0b4a6b 0%, #06283d 70%);
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: #eaf6ff;
+  min-height: 100vh;
+}
+
+#stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 12px;
+  gap: 8px;
+}
+
+#game {
+  width: min(1280px, 98vw);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(255, 255, 255, 0.08);
+  background: #0a5d84;
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* Full-bleed presentation (?full, F key, screenshot staging): canvas fills
+   the window exactly, hint line hidden. */
+body.full #stage { padding: 0; gap: 0; min-height: 100vh; }
+body.full #game {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.full #hint { display: none; }
+
+#hint {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: #bfe3f5;
+  text-align: center;
+}
